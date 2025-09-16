@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Üye Ol - Kütüphane Sistemi</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .signup-container {
+      background: white;
+      padding: 20px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 280px;
+      box-sizing: border-box;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+      color: #333;
+      font-size: 22px;
+    }
+    label {
+      font-weight: bold;
+      font-size: 13px;
+      color: #555;
+      display: block;
+      margin-bottom: 4px;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="date"],
+    textarea {
+      width: 100%;
+      padding: 7px 8px;
+      margin-bottom: 12px;
+      border: 1.5px solid #ccc;
+      border-radius: 6px;
+      font-size: 13px;
+      box-sizing: border-box;
+      transition: border-color 0.3s ease;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
+    input[type="date"]:focus,
+    textarea:focus {
+      border-color: #4CAF50;
+      outline: none;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 45px;
+    }
+    button {
+      width: 100%;
+      background-color: #4CAF50;
+      border: none;
+      padding: 9px 0;
+      color: white;
+      font-weight: bold;
+      font-size: 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    .error-message {
+      background-color: #f8d7da;
+      color: #842029;
+      border: 1px solid #f5c2c7;
+      padding: 9px;
+      margin-bottom: 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="signup-container">
+    <h2>Üye Ol</h2>
+
+    {% if hata %}
+      <div class="error-message">{{ hata }}</div>
+    {% endif %}
+
+    <form action="{{ url_for('uye_ol') }}" method="POST">
+      <label for="ad_soyad">Ad Soyad</label>
+      <input type="text" id="ad_soyad" name="ad_soyad" placeholder="Adınız ve Soyadınız" required />
+
+      <label for="email">E-Posta</label>
+      <input type="email" id="email" name="email" placeholder="E-posta adresiniz" required />
+
+      <label for="sifre">Şifre</label>
+      <input type="password" id="sifre" name="sifre" placeholder="Şifreniz" required />
+
+      <label for="sifre_tekrar">Şifre Tekrar</label>
+      <input type="password" id="sifre_tekrar" name="sifre_tekrar" placeholder="Şifrenizi tekrar girin" required />
+
+      <label for="telefon">Telefon</label>
+      <input type="text" id="telefon" name="telefon" placeholder="Telefon numaranız" />
+
+      <label for="dogum_tarihi">Doğum Tarihi</label>
+      <input type="date" id="dogum_tarihi" name="dogum_tarihi" />
+
+
+      <button type="submit">Kayıt Ol</button>
+    </form>
+  </div>
+</body>
+</html>

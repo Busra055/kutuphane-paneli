@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Şifreyi Değiştir</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .password-container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 350px;
+        }
+        .password-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        input, button {
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #FF9800;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="password-container">
+        <h2>Şifreyi Değiştir</h2>
+        <form action="/sifre-degistir" method="POST">
+            <label for="eskiSifre">Eski Şifre:</label>
+            <input type="password" id="eskiSifre" name="eskiSifre" required>
+
+            <label for="yeniSifre">Yeni Şifre:</label>
+            <input type="password" id="yeniSifre" name="yeniSifre" required>
+
+            <label for="yeniSifreTekrar">Yeni Şifre (Tekrar):</label>
+            <input type="password" id="yeniSifreTekrar" name="yeniSifreTekrar" required>
+
+            <button type="submit">Şifreyi Güncelle</button>
+        </form>
+    </div>
+</body>
+</html>

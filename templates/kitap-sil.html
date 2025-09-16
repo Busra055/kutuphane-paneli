@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitap Silme</title>
+</head>
+<body>
+    <h2>Kitap Silme İşlemi</h2>
+    <p>Kitap silmek için yönetici şifresini girin:</p>
+    
+    <form method="POST">
+        <label for="yonetici_sifre">Yönetici Şifresi:</label>
+        <input type="password" id="yonetici_sifre" name="yonetici_sifre" required>
+        <button type="submit">Kitabı Sil</button>
+    </form>
+
+    {% if error %}
+    <p style="color: red;">{{ error }}</p>  <!-- Hata mesajı burada görüntülenir -->
+    {% endif %}
+</body>
+</html>

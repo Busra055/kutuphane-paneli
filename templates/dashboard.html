@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-store" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Kütüphane Paneli</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #343a40;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: start;
+            padding: 40px 20px;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            max-width: 700px;
+            width: 100%;
+        }
+
+        button {
+            padding: 15px;
+            font-size: 16px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            filter: brightness(1.1);
+        }
+
+        .danger {
+            background-color: #dc3545;
+        }
+
+        .update-user {
+            background-color: #ffc107;
+            color: black;
+        }
+
+        .admin-button {
+            background-color: #6f42c1;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>📚 Kütüphane Paneli</h2>
+        <p>Hoş geldiniz! Lütfen yapmak istediğiniz işlemi seçin.</p>
+    </header>
+
+    <main>
+        <div class="actions">
+            <button onclick="window.location.href='/kitap-listesi'">📖 Tüm Kitapları Listele</button>
+            <button onclick="window.location.href='/kitap-ekle'">➕ Kitap Ekle (Yönetici)</button>
+            <button class="update-user" onclick="window.location.href='/kullanici-guncelle/{{ kullanici.id }}'">🛠️ Kullanıcı Bilgilerini Güncelle</button>
+
+            <!-- Admin kontrolü -->
+            {% if kullanici.email == 'admin@example.com' %}
+            <button class="admin-button" onclick="window.location.href='/uyeler'">👥 Üyeleri Görüntüle</button>
+            {% endif %}
+
+            <button class="danger" onclick="window.location.href='/cikis'">🚪 Çıkış Yap</button>
+        </div>
+    </main>
+</body>
+</html>

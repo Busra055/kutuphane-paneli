@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Üye Listesi</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: #f4f6f8;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #343a40;
+            margin-bottom: 30px;
+        }
+
+        table {
+            margin: 0 auto;
+            width: 95%;
+            max-width: 1200px;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 12px 16px;
+            border: 1px solid #dee2e6;
+        }
+
+        thead {
+            background-color: #343a40;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f1f1f1;
+        }
+
+        a.button, form button {
+            display: inline-block;
+            padding: 6px 12px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 2px;
+        }
+
+        a.button:hover, form button:hover {
+            background-color: #0056b3;
+        }
+
+        form {
+            display: inline;
+        }
+
+        .geri-don {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 25px;
+            background-color: #6c757d;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .geri-don:hover {
+            background-color: #565e64;
+        }
+    </style>
+</head>
+<body>
+    <h2>📋 Üye Listesi (Admin Panel)</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Ad Soyad</th>
+                <th>Email</th>
+                <th>Telefon</th>
+                <th>Doğum Tarihi</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for uye in uyeler %}
+            <tr>
+                <td>{{ uye.id }}</td>
+                <td>{{ uye.ad_soyad }}</td>
+                <td>{{ uye.email }}</td>
+                <td>{{ uye.telefon }}</td>
+                <td>{{ uye.dogum_tarihi }}</td>
+                <td>
+                    <a href="/uye-duzenle/{{ uye.id }}" class="button">Düzenle</a>
+                    <a href="/uye-islemler/{{ uye.id }}" class="button" style="background-color: #17a2b8;">İşlemler</a>
+                    <form action="/uye-sil/{{ uye.id }}" method="post" onsubmit="return confirm('Bu kullanıcıyı silmek istediğinize emin misiniz?');">
+                        <button type="submit" style="background-color: #dc3545;">Sil</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ url_for('panel') }}" class="geri-don">⬅️ Panele Geri Dön</a>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitap Listesi</title>
+
+    <!-- Önbellek engelleme -->
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <!-- Sayfa önbellekten geldiyse yenile -->
+    <script>
+        window.addEventListener("pageshow", function (event) {
+            const isBackNav = event.persisted || 
+                (performance.getEntriesByType("navigation")[0]?.type === "back_forward");
+            if (isBackNav) {
+                window.location.reload();
+            }
+        });
+    </script>
+</head>
+<body class="bg-light">
+
+    <div class="container mt-5">
+        <h2 class="text-center text-primary mb-4">📖 Kitap Listesi</h2>
+
+        <!-- Arama Formu -->
+        <form method="POST" class="mb-4 form-inline justify-content-center">
+            <input type="text" name="arama" placeholder="Kitap adı veya yazar ara..." class="form-control w-50">
+            <button type="submit" class="btn btn-primary ml-2">Ara</button>
+        </form>
+
+        <!-- Kitap Tablosu -->
+        <table class="table table-bordered table-striped">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Kitap Adı</th>
+                    <th>Yazar</th>
+                    <th>Adet</th>
+                    <th>İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for kitap in kitaplar %}
+                <tr>
+                    <td>{{ kitap.kitap_adi }}</td>
+                    <td>{{ kitap.yazar }}</td>
+                    <td>{{ kitap.adet }}</td>
+                    <td>
+                        <a href="{{ url_for('odunc_al', kitap_id=kitap.id) }}" class="btn btn-warning btn-sm">Ödünç Al</a>
+                        <a href="{{ url_for('teslim_et', kitap_id=kitap.id) }}" class="btn btn-success btn-sm">Teslim Et</a>
+                        <a href="{{ url_for('kitap_sil', kitap_id=kitap.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('Bu kitabı silmek istediğinizden emin misiniz?');">Sil</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="text-center">
+            <a href="{{ url_for('panel') }}" class="btn btn-outline-primary btn-lg">← Geri Dön</a>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS ve jQuery -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>

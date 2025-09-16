@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitap Ekle</title>
+
+    <!-- Önbellek kontrolü (HTML düzeyinde) -->
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Sayfa cache'ten gelirse zorla yeniden yüklensin (JavaScript) -->
+    <script>
+        window.addEventListener("pageshow", function (event) {
+            if (event.persisted || (window.performance && window.performance.navigation.type === 2)) {
+                window.location.reload();
+            }
+        });
+    </script>
+
+    <style>
+        body {
+            background-color: #f4f7fc;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .container {
+            max-width: 600px;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #1a73e8;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            color: #444;
+        }
+
+        .form-control {
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            padding: 10px;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            border-color: #1a73e8;
+            box-shadow: 0 0 5px rgba(26, 115, 232, 0.5);
+        }
+
+        .btn {
+            border-radius: 8px;
+            font-size: 1.1rem;
+        }
+
+        .btn-success {
+            background-color: #28a745;
+            border-color: #28a745;
+        }
+
+        .btn-outline-primary {
+            color: #1a73e8;
+            border-color: #1a73e8;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: #1a73e8;
+            color: white;
+        }
+
+        .text-center {
+            margin-top: 20px;
+        }
+
+        .mt-5 {
+            margin-top: 50px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container mt-5">
+        <h2 class="text-center">➕ Kitap Ekle (Yönetici)</h2>
+
+        <form method="POST">
+            <div class="form-group">
+                <label for="yonetici_sifre">Yönetici Şifresi:</label>
+                <input type="password" name="yonetici_sifre" id="yonetici_sifre" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="kitap_adi">Kitap Adı:</label>
+                <input type="text" name="kitap_adi" id="kitap_adi" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="yazar">Yazar:</label>
+                <input type="text" name="yazar" id="yazar" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="adet">Adet:</label>
+                <input type="number" name="adet" id="adet" class="form-control" required>
+            </div>
+
+            <button type="submit" class="btn btn-success btn-block mt-4">Kitabı Ekle</button>
+        </form>
+
+        <div class="text-center mt-4">
+            <a href="{{ url_for('panel') }}" class="btn btn-outline-primary btn-lg">← Geri Dön</a>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS ve jQuery -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
